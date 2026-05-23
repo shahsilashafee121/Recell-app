@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- ========================= SECTION CONTENT ========================= -->
+<section class="section-content padding-y bg">
+{% include 'includes/alerts.html' %}
+    <div class="container">
+        <div class="row">
+        
+        {% include 'includes/dashboardsidebar.html' %}
+        
+        <main class="col-md-9">
+            <article class="card shadow-sm rounded-lg">
+            <header class="card-header bg-primary text-white">
+                <h5 class="mb-0">Edit Profile</h5>
+            </header>
+            <div class="card-body">
+                <form action="{% url 'edit_profile' %}" method="POST" class="p-3">
+                    {% csrf_token %}
+                    
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>First Name</label>
+                            {{ user_form.first_name }}
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Last Name</label>
+                            {{ user_form.last_name }}
+                        </div>
+                    </div>
+
+                    
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        {{ user_form.phone_number }}
+                    </div>
+
+                    <hr>
+
+                    <h6 class="text-muted">Address Details</h6>
+                    <div class="form-group">
+                        <label>Address Line 1</label>
+                        {{ profile_form.address_line_1 }}
+                    </div>
+                    <div class="form-group">
+                        <label>Address Line 2</label>
+                        {{ profile_form.address_line_2 }}
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>City</label>
+                            {{ profile_form.city }}
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>State</label>
+                            {{ profile_form.state }}
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div> <!-- card-body .// -->
+            </article> <!-- card.// --> 
+        </main>
+    </div> <!-- row.// -->
+    </div>
+</section>
+<!-- ========================= SECTION CONTENT END// ========================= -->
+{% endblock %}

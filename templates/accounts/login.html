@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section-content padding-y d-flex align-items-center justify-content-center" style="min-height: 100vh; background: linear-gradient(to right, #6a11cb, #2575fc);">
+    <div class="card shadow-lg p-4" style="max-width: 400px; width: 100%; border-radius: 12px;">
+    
+        <div class="card-body text-center">
+            <h2 class="card-title text-primary font-weight-bold">Welcome Back!</h2>
+            <p class="text-muted">Sign in to continue</p>
+            {% include 'includes/alerts.html' %}
+            <form action="{% url 'log' %}" method="POST">
+                {% csrf_token %}
+                <div class="form-group input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+                    </div>
+                    <input type="email" class="form-control" placeholder="Email Address" name="email" required >
+                </div> 
+                
+                <div class="form-group input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fa fa-lock"></i></span>
+                    </div>
+                    <input type="password" class="form-control" placeholder="Password" name="password" required>
+                </div> 
+
+                <div class="form-group text-right">
+                    <a href="{% url 'forgotpassword' %}" class="text-primary">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block rounded-pill"> Login </button>
+            </form>
+
+            <p class="text-center mt-4">Don't have an account? <a href="{% url 'register' %}" class="text-primary font-weight-bold">Sign up</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container text-center mt-5">
+    <h2>✅ Payment Successful!</h2>
+    <p>Thank you, {{ order.first_name }} {{ order.last_name }}!</p>
+    <p><strong>Order ID:</strong> {{ order.id }}</p>
+    <p><strong>Total Paid:</strong> ₹{{ order.total_amount }}</p>
+    <p>Your order has been placed successfully.</p>
+    
+    <a href="/" class="btn btn-primary">Go to Home</a>
+</div>
+{% endblock %}
